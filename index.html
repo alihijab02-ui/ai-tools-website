@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hijab Fatima · 20 AI Tools</title>
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+    }
+
+    /* animated gradient background (shared) */
+    .gradient-bg {
+      background: linear-gradient(-45deg, #0f172a, #1e1b4b, #2d1b4e, #164863);
+      background-size: 400% 400%;
+      animation: gradientFlow 14s ease infinite;
+      min-height: 100vh;
+      width: 100%;
+      transition: all 0.2s;
+    }
+
+    @keyframes gradientFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* smooth fade / scale utility */
+    .fade-up {
+      animation: fadeUp 0.9s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+      opacity: 0;
+    }
+
+    @keyframes fadeUp {
+      0% { opacity: 0; transform: translateY(28px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== page containers ===== */
+    .page {
+      min-height: 100vh;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      transition: opacity 0.4s ease;
+    }
+
+    .hidden-page {
+      display: none !important;
+    }
+
+    /* ---------- page 1 (intro) ---------- */
+    .intro-card {
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 3rem;
+      padding: 2.8rem 2.5rem;
+      max-width: 700px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 215, 255, 0.15) inset;
+      animation: floatIn 1s ease;
+    }
+
+    @keyframes floatIn {
+      0% { opacity: 0; transform: scale(0.96); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    .intro-card h1 {
+      font-size: 3.8rem;
+      font-weight: 700;
+      background: linear-gradient(to right, #f0e9ff, #e2bbff, #b9edff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      line-height: 1.2;
+      margin-bottom: 0.6rem;
+      letter-spacing: -0.02em;
+    }
+
+    .intro-card .uni {
+      font-size: 2rem;
+      font-weight: 300;
+      color: #d4d0f0;
+      margin-bottom: 0.4rem;
+      text-shadow: 0 2px 5px rgba(0,0,0,0.4);
+    }
+
+    .intro-card .title {
+      font-size: 2.6rem;
+      font-weight: 500;
+      color: #ffe6a5;
+      margin: 0.8rem 0 2rem 0;
+      border-bottom: 2px dashed rgba(255,255,200,0.3);
+      padding-bottom: 0.8rem;
+      display: inline-block;
+    }
+
+    .start-btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: 2px solid rgba(255, 240, 255, 0.5);
+      color: white;
+      font-size: 2rem;
+      font-weight: 600;
+      padding: 1rem 3.8rem;
+      border-radius: 80px;
+      backdrop-filter: blur(12px);
+      cursor: pointer;
+      transition: 0.25s;
+      box-shadow: 0 10px 20px -5px rgba(0,0,0,0.6);
+      margin-top: 1.6rem;
+      letter-spacing: 1px;
+      display: inline-flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .start-btn i {
+      font-size: 2rem;
+      transition: transform 0.2s;
+    }
+
+    .start-btn:hover {
+      background: rgba(255, 215, 255, 0.25);
+      border-color: #ffedb0;
+      transform: scale(1.03);
+      box-shadow: 0 20px 30px -5px black;
+    }
+
+    .start-btn:hover i {
+      transform: translateX(8px);
+    }
+
+    /* ---------- page 2 (cards) ---------- */
+    .cards-wrapper {
+      width: 100%;
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+
+    .cards-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .cards-header h2 {
+      font-size: 3.2rem;
+      font-weight: 600;
+      color: white;
+      text-shadow: 0 6px 14px black;
+      background: linear-gradient(to right, #fde8b3, #ffffff, #dcc5ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.01em;
+    }
+
+    .cards-header p {
+      color: rgba(255,255,240,0.8);
+      font-size: 1.3rem;
+      font-weight: 300;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.8rem;
+      padding: 1rem 0.5rem 2rem 0.5rem;
+    }
+
+    /* modern glass card */
+    .tool-card {
+      background: rgba(20, 20, 40, 0.3);
+      backdrop-filter: blur(10px) saturate(160%);
+      -webkit-backdrop-filter: blur(10px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 2.4rem;
+      padding: 1.8rem 1.5rem;
+      color: #f0ecff;
+      transition: all 0.25s ease;
+      box-shadow: 0 25px 35px -12px rgba(0, 0, 0, 0.5);
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      animation: cardPop 0.5s ease forwards;
+      animation-delay: calc(0.02s * var(--i, 0));
+      transform-origin: center;
+    }
+
+    .tool-card:hover {
+      transform: translateY(-10px) scale(1.02);
+      border-color: rgba(255, 220, 150, 0.5);
+      box-shadow: 0 32px 45px -8px #000000b3;
+      background: rgba(35, 30, 50, 0.5);
+    }
+
+    @keyframes cardPop {
+      0% { opacity: 0; transform: scale(0.92) translateY(20px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .tool-name {
+      font-size: 1.9rem;
+      font-weight: 600;
+      background: linear-gradient(135deg, #ffffff, #ffddb0);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 0.6rem;
+      line-height: 1.2;
+      border-left: 4px solid #ffb86b;
+      padding-left: 0.7rem;
+    }
+
+    .tool-desc {
+      font-size: 0.98rem;
+      line-height: 1.5;
+      margin: 0.5rem 0 0.8rem;
+      color: #cfd9ff;
+      flex: 1;
+    }
+
+    .tool-use {
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 40px;
+      padding: 0.5rem 1rem;
+      margin: 0.5rem 0 1rem 0;
+      font-size: 0.95rem;
+      border: 1px solid rgba(255,215,120,0.3);
+      color: #ffecbf;
+      display: inline-block;
+      width: fit-content;
+      font-weight: 500;
+    }
+
+    .tool-use i {
+      margin-right: 6px;
+      color: #ffb347;
+    }
+
+    .card-link {
+      margin-top: 0.8rem;
+      font-size: 1rem;
+      word-break: break-all;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.03);
+      padding: 0.6rem 0.9rem;
+      border-radius: 3rem;
+      text-decoration: none;
+      color: #b9dcff;
+      border: 1px solid rgba(255,255,255,0.1);
+      transition: 0.2s;
+      font-weight: 400;
+      width: fit-content;
+    }
+
+    .card-link i {
+      font-size: 1rem;
+      color: #fbc78f;
+    }
+
+    .card-link:hover {
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      border-color: #ffbc6e;
+    }
+
+    /* back button (second page) */
+    .back-controls {
+      display: flex;
+      justify-content: center;
+      margin-top: 2.5rem;
+    }
+
+    .back-btn {
+      background: rgba(10, 10, 20, 0.6);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 215, 150, 0.5);
+      color: #ffefcf;
+      font-size: 1.3rem;
+      padding: 0.8rem 2.2rem;
+      border-radius: 60px;
+      cursor: pointer;
+      transition: 0.2s;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+
+    .back-btn:hover {
+      background: rgba(255, 220, 160, 0.2);
+      color: white;
+      border-color: #feda9b;
+    }
+
+    /* mobile fine-tuning */
+    @media (max-width: 560px) {
+      .intro-card h1 { font-size: 2.8rem; }
+      .intro-card .uni { font-size: 1.6rem; }
+      .intro-card .title { font-size: 2rem; }
+      .start-btn { font-size: 1.6rem; padding: 0.8rem 2.5rem; }
+      .cards-header h2 { font-size: 2.4rem; }
+      .tool-name { font-size: 1.7rem; }
+    }
+  </style>
+</head>
+<body class="gradient-bg">
+  <!-- PAGE 1 – INTRO (Hijab Fatima, Superior University, "20 AI Tools", Start) -->
+  <div id="page1" class="page">
+    <div class="intro-card fade-up" style="animation-delay: 0.1s; opacity: 1;">
+      <h1>Hijab Fatima</h1>
+      <div class="uni"><i class="fas fa-university" style="margin-right: 10px;"></i>Superior University</div>
+      <div class="title">⚡ 20 AI Tools ⚡</div>
+      <button class="start-btn" id="startBtn">
+        <span>START</span> <i class="fas fa-arrow-right"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- PAGE 2 – 20 AI TOOLS (card layout) -->
+  <div id="page2" class="page hidden-page">
+    <div class="cards-wrapper">
+      <div class="cards-header fade-up" style="opacity: 1;">
+        <h2>🧠 20 AI TOOLS</h2>
+        <p>powered by modern intelligence · click to explore</p>
+      </div>
+
+      <!-- card grid injected via js (static but easy) -->
+      <div class="card-grid" id="aiCardGrid"></div>
+
+      <!-- subtle back button (if user wants to see intro again) -->
+      <div class="back-controls">
+        <button class="back-btn" id="backToIntroBtn"><i class="fas fa-chevron-left"></i> back to intro</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // ---------- 20 AI tools dataset ----------
+      const tools = [
+        {
+          name: "ChatGPT",
+          description: "Conversational AI by OpenAI, capable of natural dialogue, coding, writing.",
+          use: "Content generation, brainstorming, customer support",
+          url: "https://chat.openai.com"
+        },
+        {
+          name: "Gemini",
+          description: "Google's multimodal AI (formerly Bard) – text, image, code, reasoning.",
+          use: "Research assistance, image understanding, creative tasks",
+          url: "https://gemini.google.com"
+        },
+        {
+          name: "Claude",
+          description: "Anthropic's assistant with long context & nuanced safety.",
+          use: "Document analysis, safe conversations, summarization",
+          url: "https://claude.ai"
+        },
+        {
+          name: "Perplexity AI",
+          description: "AI-powered search with citations and real-time info.",
+          use: "Research, fact-checking, learning",
+          url: "https://www.perplexity.ai"
+        },
+        {
+          name: "Midjourney",
+          description: "Text-to-image generation with artistic, dreamy style.",
+          use: "Concept art, design inspiration, illustrations",
+          url: "https://www.midjourney.com"
+        },
+        {
+          name: "DALL·E 3",
+          description: "OpenAI's image generator, high-quality prompt adherence.",
+          use: "Visual prototyping, marketing creatives",
+          url: "https://openai.com/dall-e-3"
+        },
+        {
+          name: "Leonardo AI",
+          description: "Generate game assets, characters, and concept art.",
+          use: "Game design, texturing, AI image generation",
+          url: "https://leonardo.ai"
+        },
+        {
+          name: "RunwayML",
+          description: "Creative tools for video, image, and generative AI.",
+          use: "Video editing, inpainting, motion tracking",
+          url: "https://runwayml.com"
+        },
+        {
+          name: "Synthesia",
+          description: "Create AI avatar videos from text (no actors/cameras).",
+          use: "Corporate training, marketing videos",
+          url: "https://www.synthesia.io"
+        },
+        {
+          name: "ElevenLabs",
+          description: "Realistic text-to-speech with emotion & voice cloning.",
+          use: "Audiobooks, voiceovers, gaming NPCs",
+          url: "https://elevenlabs.io"
+        },
+        {
+          name: "GitHub Copilot",
+          description: "AI pair programmer that suggests code in real time.",
+          use: "Software development, learning, auto-completion",
+          url: "https://github.com/features/copilot"
+        },
+        {
+          name: "Jasper AI",
+          description: "Marketing copy, blog posts, and social media content.",
+          use: "Ad copy, email campaigns, SEO",
+          url: "https://www.jasper.ai"
+        },
+        {
+          name: "Grammarly",
+          description: "AI writing assistant for grammar, tone, clarity.",
+          use: "Proofreading, style improvement",
+          url: "https://www.grammarly.com"
+        },
+        {
+          name: "Notion AI",
+          description: "Integrated AI for notes, summaries, and project ideas.",
+          use: "Note-taking, task management, drafting",
+          url: "https://www.notion.so/product/ai"
+        },
+        {
+          name: "Fireflies.ai",
+          description: "Automated meeting transcription, summarization, search.",
+          use: "Meeting notes, action items, voice analysis",
+          url: "https://fireflies.ai"
+        },
+        {
+          name: "Otter.ai",
+          description: "Real-time transcription and collaboration.",
+          use: "Lectures, interviews, team meetings",
+          url: "https://otter.ai"
+        },
+        {
+          name: "Krisp",
+          description: "AI noise cancellation for clear calls.",
+          use: "Online meetings, remote work",
+          url: "https://krisp.ai"
+        },
+        {
+          name: "Tome",
+          description: "AI-powered storytelling & presentation builder.",
+          use: "Pitch decks, visual narratives",
+          url: "https://tome.app"
+        },
+        {
+          name: "Copy.ai",
+          description: "Generate marketing copy, product descriptions fast.",
+          use: "E‑commerce, ads, cold emails",
+          url: "https://www.copy.ai"
+        },
+        {
+          name: "Soundraw",
+          description: "AI music generator – royalty free, customizable.",
+          use: "Background music, video projects",
+          url: "https://soundraw.io"
+        }
+      ];
+
+      // render cards into grid
+      const grid = document.getElementById('aiCardGrid');
+      if (grid) {
+        let cardsHTML = '';
+        tools.forEach((tool, index) => {
+          // use index for animation delay (--i)
+          cardsHTML += `
+            <div class="tool-card" style="--i: ${index + 1};">
+              <div class="tool-name">${tool.name}</div>
+              <div class="tool-desc">${tool.description}</div>
+              <div class="tool-use"><i class="fas fa-bolt"></i> ${tool.use}</div>
+              <a href="${tool.url}" target="_blank" rel="noopener" class="card-link"><i class="fas fa-external-link-alt"></i> ${tool.url.replace(/^https?:\/\//, '')}</a>
+            </div>
+          `;
+        });
+        grid.innerHTML = cardsHTML;
+      }
+
+      // ---------- page navigation ----------
+      const page1 = document.getElementById('page1');
+      const page2 = document.getElementById('page2');
+      const startBtn = document.getElementById('startBtn');
+      const backBtn = document.getElementById('backToIntroBtn');
+
+      function showPage1() {
+        page1.classList.remove('hidden-page');
+        page2.classList.add('hidden-page');
+        // tiny scroll reset
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function showPage2() {
+        page1.classList.add('hidden-page');
+        page2.classList.remove('hidden-page');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      startBtn.addEventListener('click', showPage2);
+      backBtn.addEventListener('click', showPage1);
+
+      // optional: if url hash deep linking, but fine as is.
+      // ensure both pages have at least fade-in class
+    })();
+  </script>
+
+  <!-- tiny extra smoothness: ensure first page visible if js slow (no flash) -->
+  <noscript>
+    <style>.page { display: block; } .hidden-page { display: block; }</style>
+  </noscript>
+</body>
+</html>
